@@ -25,8 +25,6 @@ class BookAdapter(private var bookList: List<Book>) : RecyclerView.Adapter<BookA
     }
 
     override fun getItemCount(): Int = bookList.size
-
-    // Fungsi untuk memperbarui data saat ada buku baru
     fun updateData(newBooks: List<Book>) {
         bookList = newBooks
         notifyDataSetChanged()

@@ -20,16 +20,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Inisialisasi ViewModel
         viewModel = ViewModelProvider(this)[BookViewModel::class.java]
 
-        // Setup RecyclerView
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerview)
         adapter = BookAdapter(emptyList())
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
-        // Observer untuk update UI otomatis jika data di repository berubah
         viewModel.books.observe(this) { books ->
             adapter.updateData(books)
         }
